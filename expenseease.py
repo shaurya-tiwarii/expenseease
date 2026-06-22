@@ -12,7 +12,7 @@ FIELDS=["id","date","category","description","amount","attachment"]
 class ExpenseEase(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("ExpenseEase - Expense Management")
+        self.title("ExpenseEase")
         self.geometry("1050x680"); self.minsize(900,600)
         os.makedirs(ATTACH,exist_ok=True)
         self.ensure_data()
