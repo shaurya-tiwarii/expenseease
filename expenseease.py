@@ -30,7 +30,7 @@ class ExpenseEase(tk.Tk):
         cols=("id","date","category","description","amount")
         self.tree=ttk.Treeview(self,columns=cols,show="headings")
         for c in cols:self.tree.heading(c,text=c.title())
-        self.tree.column("id",width=55); self.tree.column("amount",width=100)
+        self.tree.column("id",width=50); self.tree.column("amount",width=110)
         self.tree.pack(fill="both",expand=True,padx=12,pady=8)
         menu=ttk.Frame(self,padding=12);menu.pack(fill="x")
     def read(self): return pd.read_csv(DATA,dtype=str).fillna("")
