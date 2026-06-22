@@ -12,7 +12,7 @@ FIELDS=["id","date","category","description","amount","attachment"]
 class ExpenseEase(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("ExpenseEase")
+        self.title("ExpenseEase - Expense Management")
         self.geometry("1050x680"); self.minsize(900,600)
         os.makedirs(ATTACH,exist_ok=True)
         self.ensure_data()
@@ -41,6 +41,32 @@ class ExpenseEase(tk.Tk):
         total=pd.to_numeric(df["amount"],errors="coerce").fillna(0).sum()
         budget=float(open(BUDGET).read().strip() or 0); remain=budget-total
         self.summary.config(text=f"Total spent: ₹{total:,.2f}   |   Budget: ₹{budget:,.2f}   |   Remaining: ₹{remain:,.2f}")
+    def form(self,title,row=None):
+        w=tk.Toplevel(self);w.title(title);w.geometry("430x430");w.grab_set()
+        vars={}; labels=[("date","Date"),("category","Category"),("description","Description"),("amount","Amount")]
+        for i,(k,l) in enumerate(labels):
+            ttk.Label(w,text=l).pack(anchor="w",padx=20,pady=(12,2));v=tk.StringVar(value=(row.get(k,"") if row else ""));vars[k]=v;ttk.Entry(w,textvariable=v).pack(fill="x",padx=20)
+        ttk.Label(w,text="Image attachment (optional)").pack(anchor="w",padx=20,pady=(12,2)); path=tk.StringVar(value=row.get("attachment","") if row else "")
+        ttk.Entry(w,textvariable=path).pack(fill="x",padx=20)
+        def browse():
+            f=filedialog.askopenfilename(filetypes=[("Images","*.png *.jpg *.jpeg")])
+            if f:path.set(f)
+        ttk.Button(w,text="Browse",command=browse).pack(pady=8)
+        def save():
+            try: float(vars["amount"].get())
+            except: messagebox.showerror("Error","Amount must be numeric.");return
+            df=self.read()
+            if row is None:
+                nid=str((pd.to_numeric(df["id"],errors="coerce").max() if len(df) else 0)+1)
+                data={"id":nid,**{k:v.get() for k,v in vars.items()},"attachment":""}
+                if path.get():
+                    dest=os.path.join(ATTACH,os.path.basename(path.get()));shutil.copy2(path.get(),dest);data["attachment"]=dest
+                df=pd.concat([df,pd.DataFrame([data])],ignore_index=True)
+            else:
+                idx=df.index[df.id==row["id"]][0]
+                for k,v in vars.items():df.loc[idx,k]=v.get()
+            df.to_csv(DATA,index=False);w.destroy();self.refresh()
+        ttk.Button(w,text="Save Expense",command=save).pack(pady=15)
     def selected(self):
         s=self.tree.selection()
         if not s:return None
