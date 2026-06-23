@@ -1,3 +1,4 @@
+# ExpenseEase - personal expense tracker
 import csv, os, shutil
 from datetime import date
 import tkinter as tk
