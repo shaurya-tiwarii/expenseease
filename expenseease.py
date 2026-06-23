@@ -30,9 +30,10 @@ class ExpenseEase(tk.Tk):
         cols=("id","date","category","description","amount")
         self.tree=ttk.Treeview(self,columns=cols,show="headings")
         for c in cols:self.tree.heading(c,text=c.title())
-        self.tree.column("id",width=50); self.tree.column("amount",width=110)
+        self.tree.column("id",width=55); self.tree.column("amount",width=100)
         self.tree.pack(fill="both",expand=True,padx=12,pady=8)
         menu=ttk.Frame(self,padding=12);menu.pack(fill="x")
+        ttk.Button(menu,text="Edit Selected",command=self.edit).pack(side="left",padx=4)
     def read(self): return pd.read_csv(DATA,dtype=str).fillna("")
     def refresh(self):
         for i in self.tree.get_children():self.tree.delete(i)
@@ -74,6 +75,9 @@ class ExpenseEase(tk.Tk):
         m=df[df.id.astype(str)==str(vals[0])]
         return m.iloc[0].to_dict() if len(m) else None
     def add(self):self.form("Add Expense")
+    def edit(self):
+        r=self.selected()
+        if r:self.form("Edit Expense",r)
 
 if __name__=="__main__":
     ExpenseEase().mainloop()
