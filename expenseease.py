@@ -82,7 +82,7 @@ class ExpenseEase(tk.Tk):
     def delete(self):
         r=self.selected()
         if not r:return
-        if messagebox.askyesno("Delete","Delete selected expense?"):
+        if messagebox.askyesno("Delete","Delete this expense?"):
             df=self.read();df=df.query("id!= @r['id']")
             df.to_csv(DATA,index=False);self.refresh()
 
