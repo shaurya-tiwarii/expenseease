@@ -1,4 +1,3 @@
-# ExpenseEase - personal expense tracker
 import csv, os, shutil
 from datetime import date
 import tkinter as tk
@@ -35,6 +34,7 @@ class ExpenseEase(tk.Tk):
         self.tree.pack(fill="both",expand=True,padx=12,pady=8)
         menu=ttk.Frame(self,padding=12);menu.pack(fill="x")
         ttk.Button(menu,text="Edit Selected",command=self.edit).pack(side="left",padx=4)
+        ttk.Button(menu,text="Delete Selected",command=self.delete).pack(side="left",padx=4)
     def read(self): return pd.read_csv(DATA,dtype=str).fillna("")
     def refresh(self):
         for i in self.tree.get_children():self.tree.delete(i)
@@ -79,6 +79,12 @@ class ExpenseEase(tk.Tk):
     def edit(self):
         r=self.selected()
         if r:self.form("Edit Expense",r)
+    def delete(self):
+        r=self.selected()
+        if not r:return
+        if messagebox.askyesno("Delete","Delete selected expense?"):
+            df=self.read();df=df.query("id!= @r['id']")
+            df.to_csv(DATA,index=False);self.refresh()
 
 if __name__=="__main__":
     ExpenseEase().mainloop()
