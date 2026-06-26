@@ -83,7 +83,7 @@ class ExpenseEase(tk.Tk):
         r=self.selected()
         if not r:return
         if messagebox.askyesno("Delete","Delete selected expense?"):
-            df=self.read();df=df[df["id"].astype(str)!=str(r["id"])]
+            df=self.read();df=df[df["id"].astype(str)!=str(r["id"])].reset_index(drop=True)
             df.to_csv(DATA,index=False);self.refresh()
 
 if __name__=="__main__":
