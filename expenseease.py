@@ -26,6 +26,7 @@ class ExpenseEase(tk.Tk):
         top=ttk.Frame(self,padding=12); top.pack(fill="x")
         ttk.Label(top,text="ExpenseEase",font=("Arial",22,"bold")).pack(side="left")
         ttk.Button(top,text="Add Expense",command=self.add).pack(side="right",padx=4)
+        ttk.Button(top,text="Budget",command=self.set_budget).pack(side="right",padx=4)
         self.summary=ttk.Label(self,text="",padding=12); self.summary.pack(fill="x")
         cols=("id","date","category","description","amount")
         self.tree=ttk.Treeview(self,columns=cols,show="headings")
@@ -83,8 +84,13 @@ class ExpenseEase(tk.Tk):
         r=self.selected()
         if not r:return
         if messagebox.askyesno("Delete","Delete selected expense?"):
-            df=self.read();df=df[df["id"].astype(str)!=str(r["id"])].reset_index(drop=True)
+            df=self.read();df=df[df["id"].astype(str)!=str(r["id"])]
             df.to_csv(DATA,index=False);self.refresh()
+    def set_budget(self):
+        w=tk.simpledialog.askstring("Budget","Monthly budget:",initialvalue=open(BUDGET).read().strip(),parent=self)
+        if w:
+            try:float(w);open(BUDGET,"w").write(w);self.refresh()
+            except:messagebox.showerror("Error","Enter a number.")
 
 if __name__=="__main__":
     ExpenseEase().mainloop()
