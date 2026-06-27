@@ -87,7 +87,7 @@ class ExpenseEase(tk.Tk):
             df=self.read();df=df[df["id"].astype(str)!=str(r["id"])]
             df.to_csv(DATA,index=False);self.refresh()
     def set_budget(self):
-        w=tk.simpledialog.askstring("Budget","Monthly budget:",initialvalue=open(BUDGET).read().strip(),parent=self)
+        w=tk.simpledialog.askstring("Budget","Set monthly budget:",initialvalue=open(BUDGET).read().strip(),parent=self)
         if w:
             try:float(w);open(BUDGET,"w").write(w);self.refresh()
             except:messagebox.showerror("Error","Enter a number.")
