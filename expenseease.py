@@ -44,7 +44,7 @@ class ExpenseEase(tk.Tk):
         total=pd.to_numeric(df["amount"],errors="coerce").fillna(0).sum()
         budget=float(open(BUDGET).read().strip() or 0); remain=budget-total
         self.summary.config(text=f"Total spent: ₹{total:,.2f}   |   Budget: ₹{budget:,.2f}   |   Remaining: ₹{remain:,.2f}")
-        if total>budget: messagebox.showwarning("Budget Alert","Spending has exceeded the configured budget.")
+        if total>budget: messagebox.showwarning("Budget Alert","You have gone over your monthly budget.")
     def form(self,title,row=None):
         w=tk.Toplevel(self);w.title(title);w.geometry("430x430");w.grab_set()
         vars={}; labels=[("date","Date"),("category","Category"),("description","Description"),("amount","Amount")]
