@@ -37,6 +37,7 @@ class ExpenseEase(tk.Tk):
         menu=ttk.Frame(self,padding=12);menu.pack(fill="x")
         ttk.Button(menu,text="Edit Selected",command=self.edit).pack(side="left",padx=4)
         ttk.Button(menu,text="Delete Selected",command=self.delete).pack(side="left",padx=4)
+        ttk.Button(menu,text="Export Report",command=self.report).pack(side="right",padx=4)
     def read(self): return pd.read_csv(DATA,dtype=str).fillna("")
     def refresh(self):
         for i in self.tree.get_children():self.tree.delete(i)
@@ -99,8 +100,11 @@ class ExpenseEase(tk.Tk):
         s=pd.to_numeric(df.amount,errors="coerce").fillna(0)
         df["amount_num"]=s
         by=df.groupby("category").amount_num.sum().sort_values(ascending=False)
-        by.plot(kind="bar",title="Spending by Category",ylabel="Amount (Rs)")
+        by.plot(kind="bar",title="Expenses by Category",ylabel="Amount")
         plt.tight_layout();plt.show()
+    def report(self):
+        out=filedialog.asksaveasfilename(defaultextension=".csv",filetypes=[("CSV","*.csv")])
+        if out:self.read().to_csv(out,index=False);messagebox.showinfo("Report","Report exported.")
 
 if __name__=="__main__":
     ExpenseEase().mainloop()
