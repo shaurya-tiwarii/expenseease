@@ -104,7 +104,7 @@ class ExpenseEase(tk.Tk):
         plt.tight_layout();plt.show()
     def report(self):
         out=filedialog.asksaveasfilename(defaultextension=".csv",filetypes=[("CSV","*.csv")])
-        if out:self.read().to_csv(out,index=False);messagebox.showinfo("Report","Report exported.")
+        if out:self.read().to_csv(out,index=False);messagebox.showinfo("Report","Report saved.")
 
 if __name__=="__main__":
     ExpenseEase().mainloop()
