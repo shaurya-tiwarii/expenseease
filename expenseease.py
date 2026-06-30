@@ -99,7 +99,7 @@ class ExpenseEase(tk.Tk):
         s=pd.to_numeric(df.amount,errors="coerce").fillna(0)
         df["amount_num"]=s
         by=df.groupby("category").amount_num.sum().sort_values(ascending=False)
-        by.plot(kind="bar",title="Expenses by Category",ylabel="Amount")
+        by.plot(kind="bar",title="Spending by Category",ylabel="Amount")
         plt.tight_layout();plt.show()
 
 if __name__=="__main__":
