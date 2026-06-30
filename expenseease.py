@@ -27,6 +27,7 @@ class ExpenseEase(tk.Tk):
         ttk.Label(top,text="ExpenseEase",font=("Arial",22,"bold")).pack(side="left")
         ttk.Button(top,text="Add Expense",command=self.add).pack(side="right",padx=4)
         ttk.Button(top,text="Budget",command=self.set_budget).pack(side="right",padx=4)
+        ttk.Button(top,text="Graph",command=self.graph).pack(side="right",padx=4)
         self.summary=ttk.Label(self,text="",padding=12); self.summary.pack(fill="x")
         cols=("id","date","category","description","amount")
         self.tree=ttk.Treeview(self,columns=cols,show="headings")
@@ -44,7 +45,7 @@ class ExpenseEase(tk.Tk):
         total=pd.to_numeric(df["amount"],errors="coerce").fillna(0).sum()
         budget=float(open(BUDGET).read().strip() or 0); remain=budget-total
         self.summary.config(text=f"Total spent: ₹{total:,.2f}   |   Budget: ₹{budget:,.2f}   |   Remaining: ₹{remain:,.2f}")
-        if total>budget: messagebox.showwarning("Budget Alert","You have gone over your monthly budget.")
+        if total>budget: messagebox.showwarning("Budget Alert","Spending has exceeded the configured budget.")
     def form(self,title,row=None):
         w=tk.Toplevel(self);w.title(title);w.geometry("430x430");w.grab_set()
         vars={}; labels=[("date","Date"),("category","Category"),("description","Description"),("amount","Amount")]
@@ -92,6 +93,14 @@ class ExpenseEase(tk.Tk):
         if w:
             try:float(w);open(BUDGET,"w").write(w);self.refresh()
             except:messagebox.showerror("Error","Enter a number.")
+    def graph(self):
+        df=self.read()
+        if df.empty:return
+        s=pd.to_numeric(df.amount,errors="coerce").fillna(0)
+        df["amount_num"]=s
+        by=df.groupby("category").amount_num.sum().sort_values(ascending=False)
+        by.plot(kind="bar",title="Expenses by Category",ylabel="Amount")
+        plt.tight_layout();plt.show()
 
 if __name__=="__main__":
     ExpenseEase().mainloop()
