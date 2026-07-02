@@ -37,6 +37,7 @@ class ExpenseEase(tk.Tk):
         menu=ttk.Frame(self,padding=12);menu.pack(fill="x")
         ttk.Button(menu,text="Edit Selected",command=self.edit).pack(side="left",padx=4)
         ttk.Button(menu,text="Delete Selected",command=self.delete).pack(side="left",padx=4)
+        ttk.Button(menu,text="Attach Image",command=self.attach).pack(side="left",padx=4)
         ttk.Button(menu,text="Export Report",command=self.report).pack(side="right",padx=4)
     def read(self): return pd.read_csv(DATA,dtype=str).fillna("")
     def refresh(self):
@@ -89,6 +90,13 @@ class ExpenseEase(tk.Tk):
         if messagebox.askyesno("Delete","Delete selected expense?"):
             df=self.read();df=df[df["id"].astype(str)!=str(r["id"])]
             df.to_csv(DATA,index=False);self.refresh()
+    def attach(self):
+        r=self.selected()
+        if not r:return
+        f=filedialog.askopenfilename(filetypes=[("Images","*.png *.jpg *.jpeg")])
+        if f:
+            dest=os.path.join(ATTACH,os.path.basename(f));shutil.copy2(f,dest)
+            df=self.read();df.loc[df.id==r["id"],"attachment"]=dest;df.to_csv(DATA,index=False);self.refresh()
     def set_budget(self):
         w=tk.simpledialog.askstring("Budget","Monthly budget:",initialvalue=open(BUDGET).read().strip(),parent=self)
         if w:
@@ -104,7 +112,7 @@ class ExpenseEase(tk.Tk):
         plt.tight_layout();plt.show()
     def report(self):
         out=filedialog.asksaveasfilename(defaultextension=".csv",filetypes=[("CSV","*.csv")])
-        if out:self.read().to_csv(out,index=False);messagebox.showinfo("Report","Report saved.")
+        if out:self.read().to_csv(out,index=False);messagebox.showinfo("Report","Report exported.")
 
 if __name__=="__main__":
     ExpenseEase().mainloop()
