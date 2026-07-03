@@ -52,8 +52,8 @@ class ExpenseEase(tk.Tk):
         w=tk.Toplevel(self);w.title(title);w.geometry("430x430");w.grab_set()
         vars={}; labels=[("date","Date"),("category","Category"),("description","Description"),("amount","Amount")]
         for i,(k,l) in enumerate(labels):
-            ttk.Label(w,text=l).pack(anchor="w",padx=20,pady=(12,2));v=tk.StringVar(value=(row.get(k,"") if row else (date.today().isoformat() if k=="date" else "")));vars[k]=v;ttk.Entry(w,textvariable=v).pack(fill="x",padx=20)
-        ttk.Label(w,text="Image attachment (optional)").pack(anchor="w",padx=20,pady=(12,2)); path=tk.StringVar(value=row.get("attachment","") if row else "")
+            ttk.Label(w,text=l).pack(anchor="w",padx=20,pady=(10,2));v=tk.StringVar(value=(row.get(k,"") if row else (date.today().isoformat() if k=="date" else "")));vars[k]=v;ttk.Entry(w,textvariable=v).pack(fill="x",padx=20)
+        ttk.Label(w,text="Image attachment (optional)").pack(anchor="w",padx=20,pady=(10,2)); path=tk.StringVar(value=row.get("attachment","") if row else "")
         ttk.Entry(w,textvariable=path).pack(fill="x",padx=20)
         def browse():
             f=filedialog.askopenfilename(filetypes=[("Images","*.png *.jpg *.jpeg")])
