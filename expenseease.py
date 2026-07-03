@@ -52,11 +52,11 @@ class ExpenseEase(tk.Tk):
         w=tk.Toplevel(self);w.title(title);w.geometry("430x430");w.grab_set()
         vars={}; labels=[("date","Date"),("category","Category"),("description","Description"),("amount","Amount")]
         for i,(k,l) in enumerate(labels):
-            ttk.Label(w,text=l).pack(anchor="w",padx=20,pady=(12,2));v=tk.StringVar(value=(row.get(k,"") if row else ""));vars[k]=v;ttk.Entry(w,textvariable=v).pack(fill="x",padx=20)
+            ttk.Label(w,text=l).pack(anchor="w",padx=20,pady=(12,2));v=tk.StringVar(value=(row.get(k,"") if row else (date.today().isoformat() if k=="date" else "")));vars[k]=v;ttk.Entry(w,textvariable=v).pack(fill="x",padx=20)
         ttk.Label(w,text="Image attachment (optional)").pack(anchor="w",padx=20,pady=(12,2)); path=tk.StringVar(value=row.get("attachment","") if row else "")
         ttk.Entry(w,textvariable=path).pack(fill="x",padx=20)
         def browse():
-            f=filedialog.askopenfilename(filetypes=[("Images","*.png *.jpg *.jpeg *.pdf")])
+            f=filedialog.askopenfilename(filetypes=[("Images","*.png *.jpg *.jpeg")])
             if f:path.set(f)
         ttk.Button(w,text="Browse",command=browse).pack(pady=8)
         def save():
@@ -93,7 +93,7 @@ class ExpenseEase(tk.Tk):
     def attach(self):
         r=self.selected()
         if not r:return
-        f=filedialog.askopenfilename(filetypes=[("Images","*.png *.jpg *.jpeg *.pdf")])
+        f=filedialog.askopenfilename(filetypes=[("Images","*.png *.jpg *.jpeg")])
         if f:
             dest=os.path.join(ATTACH,os.path.basename(f));shutil.copy2(f,dest)
             df=self.read();df.loc[df.id==r["id"],"attachment"]=dest;df.to_csv(DATA,index=False);self.refresh()
