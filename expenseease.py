@@ -1,6 +1,6 @@
 import csv, os, shutil
-import tkinter as tk
 from datetime import date
+import tkinter as tk
 from tkinter import ttk, messagebox, filedialog, simpledialog
 import pandas as pd
 import matplotlib.pyplot as plt
