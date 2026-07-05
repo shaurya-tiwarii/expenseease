@@ -1,6 +1,6 @@
 # ExpenseEase
 
-Desktop expense tracker built with Python and Tkinter.
+Desktop expense tracker built with Python + Tkinter.
 
 ## Run
 ```
