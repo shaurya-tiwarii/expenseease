@@ -2,3 +2,4 @@ __pycache__/
 expenses.csv
 budget.txt
 attachments/
+.env
